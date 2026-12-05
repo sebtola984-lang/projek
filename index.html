@@ -1,0 +1,118 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUB Registration</title>
+    <link rel="icon" type="image/png" href="ABC.KH-3aa8d94f.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <img class="logo" src="ABC.KH-3aa8d94f.png" alt="Acleda University of Business">
+            <div class="brand-name">
+                <h3>ACLEDA UNIVERSITY</h3>
+                <h4>OF BUSINESS</h4>
+            </div>
+        </div>
+        <div class="header-text">
+            <p>AUB Private University</p>
+            <p><span aria-hidden="true">&#9742;</span> Call Center (24/7): 023 994 444, 015 999 233</p>
+            <p>www.acledabank.com.kh</p>
+        </div>
+    </header>
+    <nav>
+        <div class="nav-text">
+            <p>Student Registration</p>
+            <p>Fill Out Application</p>
+            <form id="registration-form" class="registration-form" novalidate>
+                <div class="form-field">
+                    <label for="first-name">First Name</label>
+                    <input id="first-name" name="firstName" type="text" autocomplete="given-name" placeholder="Enter first name" minlength="4" required data-validation="name">
+                    <span id="first-name-message" class="validation-message" aria-live="polite"></span>
+                </div>
+                <div class="form-field">
+                    <label for="last-name">Last Name</label>
+                    <input id="last-name" name="lastName" type="text" autocomplete="family-name" placeholder="Enter last name" minlength="4" required data-validation="name">
+                    <span id="last-name-message" class="validation-message" aria-live="polite"></span>
+                </div>
+                <div class="form-field">
+                    <label for="dob">Nick name</label>
+                    <input id="dob" name="dob" type="text" autocomplete="nickname" placeholder="Enter nick name">
+                </div>
+                <div class="form-field">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required data-validation="required">
+                        <option value="" disabled selected>Select gender</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <span id="gender-message" class="validation-message" aria-live="polite"></span>
+                </div>
+                <div class="form-field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter email" required data-validation="email">
+                    <span id="email-message" class="validation-message" aria-live="polite"></span>
+                </div>
+                <div class="form-field">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject" required data-validation="required">
+                        <option value="" disabled selected>Select subject</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                    <option value="Accounting">Accounting</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Marketing">Marketing</option>
+                    </select>
+                    <span id="subject-message" class="validation-message" aria-live="polite"></span>
+                </div>
+                <button class="register-button" type="submit">Register</button>
+                <p id="form-result" class="form-result" aria-live="polite"></p>
+            </form>
+        </div>
+    </nav>
+    <script>
+        const registrationForm = document.getElementById("registration-form");
+        const fields = Array.from(registrationForm.querySelectorAll("[data-validation]"));
+
+        function validateField(field) {
+            const value = field.value.trim();
+            let error = "";
+
+            if (field.required && !value) {
+                error = "This field is required.";
+            } else if (field.dataset.validation === "name" && value.length < 4) {
+                error = "Enter at least 4 characters.";
+            } else if (field.dataset.validation === "name" && value.length > 10) {
+                error = "Enter no more than 10 characters.";
+            } else if (field.type === "email" && field.validity.typeMismatch) {
+                error = "Enter a valid email address.";
+            }
+
+            field.setAttribute("aria-invalid", String(Boolean(error)));
+            const message = document.getElementById(`${field.id}-message`);
+            message.textContent = error || "Looks good.";
+            message.className = `validation-message ${error ? "error" : "success"}`;
+            return !error;
+        }
+
+        fields.forEach((field) => {
+            const eventName = field.tagName === "SELECT" ? "change" : "input";
+            field.addEventListener(eventName, () => validateField(field));
+        });
+
+        registrationForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const isValid = fields.map(validateField).every(Boolean);
+            const result = document.getElementById("form-result");
+            result.textContent = isValid
+                ? "All fields are valid."
+                : "Please correct the invalid fields.";
+            result.className = `form-result ${isValid ? "success" : "error"}`;
+        });
+    </script>
+</body>
+</html>
